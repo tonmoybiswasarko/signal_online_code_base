@@ -31,14 +31,29 @@ def time_reverse(x: np.ndarray) -> np.ndarray:
     """
     Given samples x(t), return samples of x(-t)
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+
+    # x_reversed = np.zeros(x.size)
+
+    # for i in range(x.size):
+    #     x_reversed[-i-1] = x[i]
+
+    x_reversed = x[::-1]
+    
+    return x_reversed
 
 
 def even_odd_decompose(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """
     Must call time_reverse(...) inside this function.
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    x_reverse = time_reverse(x)
+
+    x_e = 0.5 * (x + x_reverse)
+    x_o = 0.5 * (x - x_reverse)
+
+    return (x_e, x_o)
 
 
 # ----------------------------
@@ -72,14 +87,18 @@ def plot_pair(t: np.ndarray, x: np.ndarray, xr: np.ndarray):
 # ----------------------------
 def main():
     t = np.linspace(T_MIN, T_MAX, N)
-    x = None
+    x = x_of_t(t)
 
     # Compute time reverse and even odd components
-    xr = None
-    xe, xo = None
+    xr = time_reverse(x)
+    xe, xo = even_odd_decompose(x)
 
     # Plot x(t), x(-t), xe(t) and xo(t) using the previously defined functions
+    plot_three(t, x, xe, xo)
+    plt.show()
 
+    plot_pair(t, x, xr)
+    plt.show()
 
 if __name__ == "__main__":
     main()

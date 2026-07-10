@@ -33,11 +33,18 @@ def init_signal():
 
 def time_shift_signal(x : np.ndarray, k : int) -> np.ndarray:
     # implement this function
-    None
+    x_shifted = np.roll(x, k)
+    return x_shifted
 
 def time_scale_signal(x : np.ndarray, k : int) -> np.ndarray:
-    # implement this function
-    None
+    temp=np.zeros_like(x)
+    second_half=np.array(x[8::k])
+    x=np.flip(x) # reversed the array
+    x=np.array(x[8+k::k])
+    x=np.flip(x)
+    temp[8:8+np.size(second_half)]+=second_half
+    temp[8-np.size(x):8]+=x
+    return temp
 
 
 def main():
@@ -57,11 +64,11 @@ def main():
     
     plot(time_shift_signal(signal, 0), title='x[n+0]', saveTo=f'{img_root_path}/x[n+0].png')
     
-    plot(time_scale_signal(signal, 2, True), title='x[2n]', saveTo=f'{img_root_path}/x[2n].png')
+    plot(time_scale_signal(signal, 2), title='x[2n]', saveTo=f'{img_root_path}/x[2n].png')
     
-    plot(time_scale_signal(signal, 1, True), title='x[1n]', saveTo=f'{img_root_path}/x[1n].png')
+    plot(time_scale_signal(signal, 1), title='x[1n]', saveTo=f'{img_root_path}/x[1n].png')
     
-        
+    plt.show()
 
 main()
 

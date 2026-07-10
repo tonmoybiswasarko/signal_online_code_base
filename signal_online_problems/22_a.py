@@ -29,7 +29,33 @@ def interpolate_signal(
     """
     Interpolate using average of two neighboring samples.
     """
-    raise NotImplementedError
+    # 1. Determine the uniform time step size
+    dt = t_original[1] - t_original[0]
+
+    # 2. Find the fractional index for each time query
+    fractional_idx = (t_query - t_original[0]) / dt
+
+    # 3. Get nearest left and right integer indices
+    idx_left = np.floor(fractional_idx).astype(int)
+    idx_right = idx_left + 1
+
+    # 4. Clip indices to prevent out-of-bounds array errors
+    idx_left = np.clip(idx_left, 0, len(t_original) - 1)
+    idx_right = np.clip(idx_right, 0, len(t_original) - 1)
+
+    # 5. Calculate weights for the average (Linear Interpolation)
+    # If the point is exactly in the middle, this defaults to 0.5 * (Left + Right)
+    weight_right = fractional_idx - idx_left
+    weight_left = 1.0 - weight_right
+
+    # 6. Compute the interpolated values
+    x_interpolated = (x_original[idx_left] * weight_left) + (x_original[idx_right] * weight_right)
+
+    # 7. Ignore values that go beyond the specified time range by setting them to 0
+    out_of_bounds = (t_query < t_original[0]) | (t_query > t_original[-1])
+    x_interpolated[out_of_bounds] = 0.0
+
+    return x_interpolated
 
 
 def time_scale(
@@ -41,14 +67,21 @@ def time_scale(
     Time sub-scaling:
         y(t) = x(t / k)
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    return interpolate_signal(t, x, t/k)
 
 
 def plot_pair(t: np.ndarray, x: np.ndarray, y: np.ndarray, title: str):
     """
     Plot graphs.
     """
-    raise NotImplementedError
+    # raise NotImplementedError
+    plt.title("Figure")
+    plt.plot(t,x, color = 'green', label="x(t) [Original]")
+    plt.plot(t,y, color = 'red', label="y(t) [Interpolated]")
+    plt.legend()
+    plt.grid()
+
 
 
 # ----------------------------
