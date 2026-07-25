@@ -106,24 +106,38 @@ class LTI_System:
             y = y.add(scaled_response)
         return y
 
-    def output_super(self, sup_signal: SuperSignal):
+    # def output_super(self, sup_signal: SuperSignal):
 
+    #     if len(sup_signal.components) == 0:
+    #         raise ValueError("WTF")
+
+    #     ans = sup_signal.components[0][1]
+    #     ans = ans.multiply(sup_signal.components[0][0])
+
+    #     i = 0
+    #     for tup in sup_signal.components:
+    #         if i == 0:
+    #             i = 1
+    #             continue
+    #         temp_ans = tup[1]
+    #         temp_ans = temp_ans.multiply(tup[0])
+    #         ans = ans.add(temp_ans)
+
+    #     return self.output(ans)
+
+    def output_super(self, sup_signal: SuperSignal):
         if len(sup_signal.components) == 0:
             raise ValueError("WTF")
 
-        ans = sup_signal.components[0][1]
-        ans = ans.multiply(sup_signal.components[0][0])
+        coefficient, signal = sup_signal.components[0]
+        ans = self.output(signal).multiply(coefficient)
 
-        i = 0
-        for tup in sup_signal.components:
-            if i == 0:
-                i = 1
-                continue
-            temp_ans = tup[1]
-            temp_ans = temp_ans.multiply(tup[0])
-            ans = ans.add(temp_ans)
+        for coefficient, signal in sup_signal.components[1:]:
+            y_i = self.output(signal)          # response to individual input
+            y_i = y_i.multiply(coefficient)     # scale by its coefficient
+            ans = ans.add(y_i)                  # sum the scaled outputs
 
-        return self.output(ans)
+        return ans
 
 if __name__ == "__main__":
     INF = 10
