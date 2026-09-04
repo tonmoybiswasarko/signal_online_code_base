@@ -1,0 +1,26 @@
+Task B -- runtime benchmark
+
+Study 1: fixed 15 x 15 kernel, growing image
+
+           N      Naive DFT (row-column)    Radix-2 FFT (row-column)  Direct spatial convolution
+------------------------------------------------------------------------------------------------
+          16                    0.113511                    0.015005                    0.013918
+          32                    0.517490                    0.061265                    0.090408
+          64                    1.992212                    0.256540                    0.302113
+         128                   11.105357                    1.077829                    1.276159
+         256                          --                    4.857245                    5.138595
+         512                          --                   21.341578                   20.794711
+
+plot: runtime_vs_image_size.png
+
+Study 2: fixed 256 x 256 image, growing kernel
+
+           K  Direct spatial convolution    Radix-2 FFT (row-column)
+--------------------------------------------------------------------
+           3                    0.225360                    4.778566
+           7                    1.171637                    4.819479
+          15                    5.121771                    4.800774
+          31                   21.121875                    4.789037
+          63                          --                    4.806498
+
+plot: runtime_vs_kernel_size.png

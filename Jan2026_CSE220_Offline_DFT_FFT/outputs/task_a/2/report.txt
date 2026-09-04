@@ -1,0 +1,9 @@
+Task A -- big-integer multiplication by spectral convolution
+Input path:        inputs/2.txt
+Method:         dft
+Digits of A/B: 200 / 200
+Base : 10^4
+Limbs of A/B: 50/50
+Transform length N: 128
+Digits of Product: 400
+Verification: MATCH

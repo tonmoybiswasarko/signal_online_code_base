@@ -1,0 +1,12 @@
+Task A (bonus) -- exact big-integer multiplication with the NTT
+Input path:        inputs/4.txt
+Method:         ntt
+Modulus / root: 998244353 / 3
+Digits of A/B: 20000 / 20000
+Base : 10^2
+Limbs of A/B: 10000/10000
+Transform length N: 32768
+Coefficient bound n*(B-1)^2: 98010000 < 998244353
+Digits of Product: 40000
+Verification: MATCH
+Cross-check against floating-point FFT (N = 16384): MATCH

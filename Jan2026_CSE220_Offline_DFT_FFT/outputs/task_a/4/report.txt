@@ -1,0 +1,9 @@
+Task A -- big-integer multiplication by spectral convolution
+Input path:        inputs/4.txt
+Method:         fft
+Digits of A/B: 20000 / 20000
+Base : 10^4
+Limbs of A/B: 5000/5000
+Transform length N: 16384
+Digits of Product: 40000
+Verification: MATCH
